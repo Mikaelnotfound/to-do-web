@@ -1,4 +1,4 @@
-# To-do web
+# To-do Web
 
 Uma aplicação de lista de tarefas minimalista e responsiva construída com Next.js.  
 Gerencie suas tarefas diárias com uma interface limpa, tema claro e barra de rolagem personalizada.  
@@ -13,13 +13,13 @@ Inclui autenticação, criação de tarefas, busca e gerenciamento de status.
 
 - Crie, edite e exclua tarefas
 - Marque tarefas como **concluídas** ou **pendentes**
-- Pesquise suas tarefas
+- Pesquise suas tarefas cadastradas
 - Autenticação (login/cadastro)
 - Construída usando Next.js App Router
 
 ## Como iniciar o projeto
 
-Execute os comandos:
+Execute o servidor de desenvolvimento:
 
 ```bash
 # instale as dependencias
@@ -43,4 +43,4 @@ npm run dev
 - [React](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com) para estilização
 
-Sugestões e contribuições são
+Sugestões e contribuições são bem-vindas!
