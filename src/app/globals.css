@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8FAFC;           /* fundo claro */
+  --foreground: #1A1A1A;           /* texto escuro */
+  --primary: #FFFFFF;              /* header/footer claro */
+  --accent: #3E82F7;               /* azul para botões/links */
+  --text-primary: #1A1A1A;         /* texto principal escuro */
+  --text-secondary: #4B5563;       /* texto secundário cinza escuro */
 }
 
 @theme inline {
@@ -12,15 +16,98 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: var(--primary);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 30%;
+  color: var(--text-primary);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.main {
+  flex: 1;
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.section {
+  height: 80vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer {
+  background-color: var(--primary);
+  width: 100vw;
+  color: var(--text-secondary);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+}
+
+/* Box shadows */
+.shadow-white {
+  box-shadow: 1px 1px 5px #e5e7eb;
+}
+
+.shadow-white-inner {
+  box-shadow: inset 1px 1px 5px #e5e7eb;
+}
+
+.shadow-black {
+  box-shadow: 1px 1px 5px #00000070;
+}
+
+.shadow-black-inner {
+  box-shadow: inset 1px 1px 5px #00000070;
+}
+
+/* Scroll bar style */
+.grid::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.grid::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+.grid::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Firefox: Scroll bar */
+.grid {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
 }

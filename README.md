@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# To-do web
 
-## Getting Started
+Uma aplicação de lista de tarefas minimalista e responsiva construída com Next.js.  
+Gerencie suas tarefas diárias com uma interface limpa, tema claro e barra de rolagem personalizada.  
+Inclui autenticação, criação de tarefas, busca e gerenciamento de status.
 
-First, run the development server:
+<div style="display:flex; gap: 10px;">
+  <img loading="lazy" alt="Licença: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"/>
+  <img loading="lazy" alt="Status do projeto" height="20" src="https://img.shields.io/static/v1?label=STATUS&message=EM%20DESENVOLVIMENTO&color=GREEN&style=for-the-badge"/>
+</div>
+
+## Funcionalidades
+
+- Crie, edite e exclua tarefas
+- Marque tarefas como **concluídas** ou **pendentes**
+- Pesquise suas tarefas
+- Autenticação (login/cadastro)
+- Construída usando Next.js App Router
+
+## Como iniciar o projeto
+
+Execute os comandos:
 
 ```bash
+# instale as dependencias
+npm i
+# para iniciar a aplicação
+npm start
+# para desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como funciona
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Autenticação:** Cadastre-se e faça login para gerenciar suas listas de tarefas pessoais.
+- **Gerenciamento de tarefas:** Adicione novas tarefas, defina datas de vencimento e atualize o status.
+- **Busca:** Encontre rapidamente tarefas usando a barra de pesquisa.
+- **Design responsivo:** Funciona em computadores e dispositivos móveis.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tecnologias utilizadas
 
-## Learn More
+- [Next.js](https://nextjs.org) (App Router)
+- [React](https://react.dev)
+- [Tailwind CSS](https://tailwindcss.com) para estilização
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sugestões e contribuições são
