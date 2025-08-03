@@ -1,7 +1,7 @@
 # To-do Web
 
 Uma aplicação de lista de tarefas minimalista e responsiva construída com Next.js.  
-Gerencie suas tarefas diárias com uma interface limpa, tema claro e barra de rolagem personalizada.  
+Gerencie suas tarefas diárias com uma interface limpa.  
 Inclui autenticação, criação de tarefas, busca e gerenciamento de status.
 
 <div style="display:flex; gap: 10px;">
