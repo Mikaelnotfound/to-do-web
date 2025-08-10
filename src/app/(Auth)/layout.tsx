@@ -15,9 +15,9 @@ export default function RootLayout({
       </header>
       <main className="main">
         <section className="section">
-          <div className="flex items-center justify-center flex-row min-h-screen p-5 gap-4">
-            <Image src="/login.svg" alt="Login image" width={500} height={500} className="mb-4" />
-            <div className="w-[350px] min-h-[400px] flex items-center justify-center">
+          <div className="flex items-center justify-center flex-col md:flex-row min-h-screen p-5 gap-4">
+            <Image src="/login.svg" alt="Login image" width={500} height={500} className="mb-4 hidden md:block" />
+            <div className="w-full md:w-[350px] min-h-auto md:min-h-[400px] flex items-center justify-center">
               {children}
             </div>
           </div>

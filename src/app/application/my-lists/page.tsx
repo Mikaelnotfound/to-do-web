@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Input from "@/components/input";
 import TaskCard from "@/components/task-card";
 import Modal from "@/components/modal";
 
@@ -12,34 +11,38 @@ interface Tasks {
   status: "pending" | "completed";
 }
 
-export default function MyLists() {
-  const tasks: Tasks[] = [
-    { title: "Finalizar relatório", dueDate: "2025-08-10", description: "Relatório anual de vendas.", status: "pending" },
-    { title: "Comprar mantimentos", description: "Leite, pão, ovos, frutas.", status: "pending" },
-    { title: "Agendar reunião com a equipe", dueDate: "2025-08-05", description: "Reunião para planejamento do próximo trimestre.", status: "completed" },
-    { title: "Estudar Next.js", dueDate: "2025-08-15", description: "Focar em App Router e Server Components.", status: "pending" },
-    { title: "Fazer exercícios", description: "Treino de pernas e cardio.", status: "completed" },
-    { title: "Finalizar relatório", dueDate: "2025-08-10", description: "Relatório anual de vendas.", status: "pending" },
-    { title: "Comprar mantimentos", description: "Leite, pão, ovos, frutas.", status: "pending" },
-    { title: "Agendar reunião com a equipe", dueDate: "2025-08-05", description: "Reunião para planejamento do próximo trimestre.", status: "completed" },
-    { title: "Estudar Next.js", dueDate: "2025-08-15", description: "Focar em App Router e Server Components.", status: "pending" },
-    { title: "Fazer exercícios", description: "Treino de pernas e cardio.", status: "completed" },
-    { title: "Finalizar relatório", dueDate: "2025-08-10", description: "Relatório anual de vendas.", status: "pending" },
-    { title: "Comprar mantimentos", description: "Leite, pão, ovos, frutas.", status: "pending" },
-    { title: "Agendar reunião com a equipe", dueDate: "2025-08-05", description: "Reunião para planejamento do próximo trimestre.", status: "completed" },
-    { title: "Estudar Next.js", dueDate: "2025-08-15", description: "Focar em App Router e Server Components.", status: "pending" },
-    { title: "Fazer exercícios", description: "Treino de pernas e cardio.", status: "completed" },
-    { title: "Finalizar relatório", dueDate: "2025-08-10", description: "Relatório anual de vendas.", status: "pending" },
-    { title: "Comprar mantimentos", description: "Leite, pão, ovos, frutas.", status: "pending" },
-    { title: "Agendar reunião com a equipe", dueDate: "2025-08-05", description: "Reunião para planejamento do próximo trimestre.", status: "completed" },
-    { title: "Estudar Next.js", dueDate: "2025-08-15", description: "Focar em App Router e Server Components.", status: "pending" },
-    { title: "Fazer exercícios", description: "Treino de pernas e cardio.", status: "completed" },
-    
-  ];
+const alltasks: Tasks[] = [
+  { title: "Task 1", dueDate: "2023-10-01", description: "Description for Task 1", status: "pending" },
+  { title: "Task 2", dueDate: "2023-10-02", description: "Description for Task 2", status: "completed" },
+  { title: "Task 3", dueDate: "2023-10-03", description: "Description for Task 3", status: "pending" },
+  { title: "Task 4", dueDate: "2023-10-01", description: "Description for Task 1", status: "pending" },
+  { title: "Task 5", dueDate: "2023-10-02", description: "Description for Task 2", status: "completed" },
+  { title: "Task 6", dueDate: "2023-10-03", description: "Description for Task 3", status: "pending" },
+  { title: "Task 7", dueDate: "2023-10-01", description: "Description for Task 1", status: "pending" },
+  { title: "Task 8", dueDate: "2023-10-02", description: "Description for Task 2", status: "completed" },
+  { title: "Task 9", dueDate: "2023-10-03", description: "Description for Task 3", status: "pending" },
+  { title: "Task 10", dueDate: "2023-10-01", description: "Description for Task 1", status: "pending" },
+  { title: "Task 11", dueDate: "2023-10-02", description: "Description for Task 2", status: "completed" },
+  { title: "Task 12", dueDate: "2023-10-03", description: "Description for Task 3", status: "pending" },
+  { title: "Task 13", dueDate: "2023-10-01", description: "Description for Task 1", status: "pending" },
+  { title: "Task 14", dueDate: "2023-10-02", description: "Description for Task 2", status: "completed" },
+  { title: "Task 15", dueDate: "2023-10-03", description: "Description for Task 3", status: "pending" },
+];
 
+export default function MyLists() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredData, setFilteredData] = useState<Tasks[]>(alltasks);
   const [selectedTask, setSelectedTask] = useState<Tasks | null>(null);
 
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newSearchterm = event.target.value;
+    setSearchTerm(newSearchterm);
+    const results = alltasks.filter(task =>
+      task.title.toLowerCase().includes(newSearchterm.toLowerCase())
+    );
+    setFilteredData(results);
+  };
   const handleCardClick = (task: Tasks) => {
     setSelectedTask(task);
     setIsModalOpen(true);
@@ -48,16 +51,19 @@ export default function MyLists() {
     setIsModalOpen(false);
     setSelectedTask(null);
   };
+
   return (
     <>
-      <div className="p-2 md:p-8 h-full w-3/4 bg-white rounded shadow select-none">
-        <h1 className="text-3xl font-bold mb-6 text-center text-gray-900">My tasks</h1>
+      <div className="p-2 md:p-8 h-full w-full md:w-3/4 bg-white rounded shadow select-none">
+        <h1 className="text-2xl font-bold mb-6 text-center text-gray-900">My tasks</h1>
 
         <div className="mb-8 max-w-lg mx-auto">
           <div className="relative gap-4">
-            <Input type="search"
+            <input type="search"
               placeholder="Search tasks..."
-              width="w-full" />
+              className="w-full rounded-md p-2 focus:outline-none focus:ring-2 shadow-black"
+              value={searchTerm}
+              onChange={handleSearchChange} />
             <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-accent">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path
@@ -69,13 +75,16 @@ export default function MyLists() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 w-full p-3 overflow-y-auto h-[55vh]">
-          {tasks.map((task, index) => (
-            <div key={index} onClick={() => handleCardClick(task)} 
-            className={`rounded-lg cursor-pointer ${(task.status === "completed" ? "bg-green-500" : "")}`}>
-              <TaskCard task={task} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 w-full p-3 overflow-y-auto min-h-[55vh]">
+          {filteredData.length === 0 ? (
+            <div className="col-span-full text-center text-gray-500">
+              No tasks found.
             </div>
-          ))}
+          ) : (
+            filteredData.map((task, index) => (
+              <TaskCard key={index} task={task} onClick={() => handleCardClick(task)} />
+            ))
+          )}
         </div>
       </div>
 
